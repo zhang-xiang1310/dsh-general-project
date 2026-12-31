@@ -1,0 +1,38 @@
+# Generic management workbench and stdio MCP bridge.
+# The placeholders below are examples only: replace them with your own
+# deployment values in your DSH profile's cordis.patch.yml (override the rows
+# by id), and keep private paths/addresses out of this public file.
+- insert:
+    - id: general-project-ui
+      name: '@local/dsh-general-project'
+      config:
+        repoPath: '<PATH_TO_GENERAL_PROJECT_REPO>'
+        scriptPath: '<PATH_TO_GENERAL_PROJECT_REPO>/scripts/general_project_mcp/cli.py'
+        uvPath: '<PATH_TO_UV_EXECUTABLE>'
+        gatewayUrl: '<YOUR_GATEWAY_URL>'
+        profile: 'general-project'
+        readTimeoutMs: 180000
+        attachmentTimeoutMs: 300000
+        writeTimeoutMs: 600000
+    - id: general-project-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: 'general-project'
+        transport: stdio
+        command: '<PATH_TO_UV_EXECUTABLE>'
+        args:
+          - run
+          - --script
+          - '<PATH_TO_GENERAL_PROJECT_REPO>/scripts/general_project_mcp/cli.py'
+          - serve
+        cwd: '<PATH_TO_GENERAL_PROJECT_REPO>'
+        env:
+          GATEWAY_URL: '<YOUR_GATEWAY_URL>'
+          GENERAL_PROJECT_PROFILE: 'general-project'
+          GENERAL_PROJECT_CONFIRM_URL: 'http://127.0.0.1:47813/confirm'
+          PYTHONUTF8: '1'
+          PYTHONIOENCODING: 'utf-8'
+        failOnStartupError: true
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 600000
+        closeTimeoutMs: 5000
